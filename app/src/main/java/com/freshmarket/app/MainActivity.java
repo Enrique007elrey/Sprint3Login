@@ -3,6 +3,8 @@ package com.freshmarket.app;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -11,6 +13,7 @@ import androidx.fragment.app.Fragment;
 
 import com.freshmarket.app.database.CarritoDao;
 import com.freshmarket.app.databinding.ActivityMainBinding;
+import com.freshmarket.app.network.PermisoRedLocal;
 import com.freshmarket.app.ui.fragments.CarritoFragment;
 import com.freshmarket.app.ui.fragments.CatalogoFragment;
 import com.freshmarket.app.ui.fragments.FavoritosFragment;
@@ -25,6 +28,16 @@ public class MainActivity extends AppCompatActivity {
 
     // ViewBinding: acceso a las vistas de activity_main.xml sin findViewById
     private ActivityMainBinding binding;
+
+    // Android 17+: permiso para conectar con el servidor XAMPP de la red local.
+    // Si el usuario lo concede, recargamos la pantalla actual para repetir la petición.
+    private final ActivityResultLauncher<String> permisoRedLocal = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), concedido -> {
+                if (concedido) {
+                    Fragment actual = fragmentDeLaPestana(binding.bottomNav.getSelectedItemId());
+                    if (actual != null) mostrarFragment(actual);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,16 +56,8 @@ public class MainActivity extends AppCompatActivity {
 
         // Al pulsar una opción del menú cargamos su fragment
         binding.bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_catalogo) {
-                mostrarFragment(new CatalogoFragment());
-            } else if (id == R.id.nav_carrito) {
-                mostrarFragment(new CarritoFragment());
-            } else if (id == R.id.nav_pedidos) {
-                mostrarFragment(new PedidosFragment());
-            } else if (id == R.id.nav_favoritos) {
-                mostrarFragment(new FavoritosFragment());
-            }
+            Fragment fragment = fragmentDeLaPestana(item.getItemId());
+            if (fragment != null) mostrarFragment(fragment);
             return true;
         });
 
@@ -63,6 +68,19 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             mostrarFragment(new CatalogoFragment());
         }
+
+        if (PermisoRedLocal.hayQuePedirlo(this)) {
+            permisoRedLocal.launch(PermisoRedLocal.PERMISO);
+        }
+    }
+
+    /** Fragment que corresponde a cada opción del menú inferior. */
+    private Fragment fragmentDeLaPestana(int id) {
+        if (id == R.id.nav_catalogo) return new CatalogoFragment();
+        if (id == R.id.nav_carrito) return new CarritoFragment();
+        if (id == R.id.nav_pedidos) return new PedidosFragment();
+        if (id == R.id.nav_favoritos) return new FavoritosFragment();
+        return null;
     }
 
     @Override
