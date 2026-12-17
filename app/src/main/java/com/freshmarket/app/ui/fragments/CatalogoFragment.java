@@ -16,6 +16,8 @@ import com.freshmarket.app.database.CarritoDao;
 import com.freshmarket.app.database.FavoritosDao;
 import com.freshmarket.app.databinding.FragmentCatalogoBinding;
 import com.freshmarket.app.model.Producto;
+import com.freshmarket.app.model.ProductosResponse;
+import com.freshmarket.app.network.ApiClient;
 import com.freshmarket.app.ui.adapters.ProductosAdapter;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.snackbar.Snackbar;
@@ -25,6 +27,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * Pantalla del catálogo: muestra los productos y permite añadirlos al carrito
@@ -38,7 +44,7 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
     private CarritoDao carritoDao;
     private FavoritosDao favoritosDao;
 
-    // Todos los productos cargados (del servidor o de prueba)
+    // Todos los productos cargados del servidor
     private final List<Producto> productos = new ArrayList<>();
 
     // Filtros actuales: texto del buscador y categoría elegida (null = "Todas")
@@ -66,30 +72,28 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
         cargarProductos();
     }
 
-    /** Carga la lista de productos. */
+    /** Carga la lista de productos desde la API PHP (GET productos.php), en segundo plano. */
     private void cargarProductos() {
         mostrarCargando(true);
 
-        // TODO: sustituir por la API de Pol. Cuando existan ApiClient/ApiService en network,
-        //  cambiar la línea de DatosPrueba por algo así:
-        //
-        //  ApiClient.getService().getProductos(null, null).enqueue(new Callback<ProductosResponse>() {
-        //      @Override
-        //      public void onResponse(Call<ProductosResponse> call, Response<ProductosResponse> response) {
-        //          if (!isAdded() || binding == null) return;
-        //          if (response.isSuccessful() && response.body() != null) {
-        //              mostrarProductos(response.body().getProductos());
-        //          } else {
-        //              mostrarError(getString(R.string.error_servidor));
-        //          }
-        //      }
-        //      @Override
-        //      public void onFailure(Call<ProductosResponse> call, Throwable t) {
-        //          if (!isAdded() || binding == null) return;
-        //          mostrarError(getString(R.string.error_servidor));
-        //      }
-        //  });
-        mostrarProductos(DatosPrueba.obtenerProductos());
+        ApiClient.getService().getProductos(null, null).enqueue(new Callback<ProductosResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<ProductosResponse> call,
+                                   @NonNull Response<ProductosResponse> response) {
+                if (!isAdded() || binding == null) return; // el usuario ya ha cambiado de pantalla
+                if (response.isSuccessful() && response.body() != null) {
+                    mostrarProductos(response.body().getProductos());
+                } else {
+                    mostrarError(getString(R.string.error_servidor));
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<ProductosResponse> call, @NonNull Throwable t) {
+                if (!isAdded() || binding == null) return;
+                mostrarError(getString(R.string.error_servidor));
+            }
+        });
     }
 
     /** Muestra la lista recibida (marcando los favoritos guardados en SQLite). */

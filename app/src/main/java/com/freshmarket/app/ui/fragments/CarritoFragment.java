@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,6 +17,7 @@ import com.freshmarket.app.database.CarritoDao;
 import com.freshmarket.app.databinding.FragmentCarritoBinding;
 import com.freshmarket.app.model.ItemCarrito;
 import com.freshmarket.app.model.Producto;
+import com.freshmarket.app.network.PedidoHelper;
 import com.freshmarket.app.ui.FormatoPrecio;
 import com.freshmarket.app.ui.adapters.CarritoAdapter;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -208,29 +208,32 @@ public class CarritoFragment extends Fragment implements CarritoAdapter.OnCarrit
             mostrarMensaje(getString(R.string.carrito_vacio));
             return;
         }
-        double total = calcularTotal();
+        double total = calcularTotal(); // ya lleva el IVA
 
-        // TODO: conectar con PedidoHelper de Pol. Firma acordada:
-        //  PedidoHelper.confirmarPedido(Context, List<ItemCarrito>, double total, OnPedidoListener)
-        //  con onPedidoCreado(int pedidoId) y onError(String). Sustituir el Toast por:
-        //
-        //  PedidoHelper.confirmarPedido(requireContext(), items, total, new PedidoHelper.OnPedidoListener() {
-        //      @Override
-        //      public void onPedidoCreado(int pedidoId) {
-        //          if (!isAdded() || binding == null) return;
-        //          carritoDao.vaciarCarrito();
-        //          cargarCarrito(); // refresca lista, resumen y badge
-        //          mostrarMensaje(getString(R.string.pedido_creado, pedidoId));
-        //      }
-        //      @Override
-        //      public void onError(String mensaje) {
-        //          if (!isAdded() || binding == null) return;
-        //          mostrarMensaje(mensaje != null ? mensaje : getString(R.string.error_servidor));
-        //      }
-        //  });
-        Toast.makeText(requireContext(),
-                getString(R.string.pedido_pendiente, FormatoPrecio.euros(total)),
-                Toast.LENGTH_LONG).show();
+        // PedidoHelper pide nombre y dirección, hace el POST a crear_pedido.php
+        // y muestra el número de pedido. Aquí solo reaccionamos al resultado.
+        PedidoHelper.confirmarPedido(requireContext(), new ArrayList<>(items), total,
+                new PedidoHelper.OnPedidoListener() {
+                    @Override
+                    public void onPedidoCreado(int pedidoId) {
+                        // El pedido ya está en MySQL: vaciamos SQLite aunque el usuario
+                        // haya cambiado de pantalla mientras se enviaba
+                        try {
+                            carritoDao.vaciarCarrito();
+                        } catch (Exception e) {
+                            if (isAdded()) mostrarMensaje(getString(R.string.error_base_datos));
+                        }
+                        if (!isAdded() || binding == null) return;
+                        cargarCarrito(); // refresca lista, resumen y badge
+                    }
+
+                    @Override
+                    public void onError(String mensaje) {
+                        // El carrito NO se vacía: el usuario puede volver a intentarlo
+                        if (!isAdded() || binding == null) return;
+                        mostrarMensaje(mensaje != null ? mensaje : getString(R.string.error_servidor));
+                    }
+                });
     }
 
     private void mostrarMensaje(String texto) {
