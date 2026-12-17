@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.freshmarket.app.database.CarritoDao;
 import com.freshmarket.app.databinding.ActivityMainBinding;
 import com.freshmarket.app.ui.fragments.CarritoFragment;
 import com.freshmarket.app.ui.fragments.CatalogoFragment;
@@ -61,6 +62,23 @@ public class MainActivity extends AppCompatActivity {
         // Pantalla inicial: solo la primera vez (al girar la pantalla Android ya restaura el fragment)
         if (savedInstanceState == null) {
             mostrarFragment(new CatalogoFragment());
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Al arrancar y al volver a la app ponemos el badge con las unidades guardadas en SQLite
+        refrescarBadgeCarrito();
+    }
+
+    /** Lee de SQLite cuántas unidades hay en el carrito y actualiza el badge. */
+    public void refrescarBadgeCarrito() {
+        try {
+            actualizarBadgeCarrito(new CarritoDao(this).contarUnidades());
+        } catch (Exception e) {
+            // Si fallara la base de datos no cerramos la app: simplemente ocultamos el badge
+            actualizarBadgeCarrito(0);
         }
     }
 
