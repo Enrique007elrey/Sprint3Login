@@ -12,4 +12,21 @@
     <string name="titulo_carrito">Mi carrito</string>
     <string name="titulo_pedidos">Mis pedidos</string>
     <string name="titulo_favoritos">Mis favoritos</string>
+    <!-- Catálogo -->
+    <string name="stock_disponible">Stock: %1$d uds.</string>
+    <string name="sin_stock">Sin stock</string>
+    <string name="btn_anadir">Añadir</string>
+    <string name="producto_anadido">Añadido: %1$d ud. de %2$s</string>
+    <string name="favorito_anadido">%1$s añadido a favoritos</string>
+    <string name="favorito_eliminado">%1$s quitado de favoritos</string>
+    <string name="catalogo_vacio">No hay productos disponibles</string>
+    <string name="error_servidor">No se pudo conectar con el servidor</string>
+    <string name="error_base_datos">Error al guardar los datos en el móvil</string>
+
+    <!-- Descripciones de iconos (accesibilidad) -->
+    <string name="cd_imagen_producto">Imagen del producto</string>
+    <string name="cd_favorito">Marcar o desmarcar favorito</string>
+    <string name="cd_menos">Quitar una unidad</string>
+    <string name="cd_mas">Añadir una unidad</string>
+    <string name="cd_eliminar">Eliminar del carrito</string>
 </resources>

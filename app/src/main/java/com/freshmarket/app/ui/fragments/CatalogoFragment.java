@@ -9,14 +9,31 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.freshmarket.app.MainActivity;
+import com.freshmarket.app.R;
+import com.freshmarket.app.database.CarritoDao;
+import com.freshmarket.app.database.FavoritosDao;
 import com.freshmarket.app.databinding.FragmentCatalogoBinding;
+import com.freshmarket.app.model.Producto;
+import com.freshmarket.app.ui.adapters.ProductosAdapter;
+import com.google.android.material.snackbar.Snackbar;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Pantalla del catálogo de productos.
+ * Pantalla del catálogo: muestra los productos y permite añadirlos al carrito
+ * y marcarlos como favoritos.
  */
-public class CatalogoFragment extends Fragment {
+public class CatalogoFragment extends Fragment implements ProductosAdapter.OnProductoListener {
 
     private FragmentCatalogoBinding binding;
+    private ProductosAdapter adapter;
+    private CarritoDao carritoDao;
+    private FavoritosDao favoritosDao;
+
+    // Todos los productos cargados (del servidor o de prueba)
+    private final List<Producto> productos = new ArrayList<>();
 
     @Nullable
     @Override
@@ -27,9 +44,132 @@ public class CatalogoFragment extends Fragment {
     }
 
     @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        carritoDao = new CarritoDao(requireContext());
+        favoritosDao = new FavoritosDao(requireContext());
+
+        adapter = new ProductosAdapter(this);
+        binding.rvProductos.setAdapter(adapter);
+
+        cargarProductos();
+    }
+
+    /** Carga la lista de productos. */
+    private void cargarProductos() {
+        mostrarCargando(true);
+
+        // TODO: sustituir por la API de Pol. Cuando existan ApiClient/ApiService en network,
+        //  cambiar la línea de DatosPrueba por algo así:
+        //
+        //  ApiClient.getService().getProductos(null, null).enqueue(new Callback<ProductosResponse>() {
+        //      @Override
+        //      public void onResponse(Call<ProductosResponse> call, Response<ProductosResponse> response) {
+        //          if (!isAdded() || binding == null) return;
+        //          if (response.isSuccessful() && response.body() != null) {
+        //              mostrarProductos(response.body().getProductos());
+        //          } else {
+        //              mostrarError(getString(R.string.error_servidor));
+        //          }
+        //      }
+        //      @Override
+        //      public void onFailure(Call<ProductosResponse> call, Throwable t) {
+        //          if (!isAdded() || binding == null) return;
+        //          mostrarError(getString(R.string.error_servidor));
+        //      }
+        //  });
+        mostrarProductos(DatosPrueba.obtenerProductos());
+    }
+
+    /** Muestra la lista recibida (marcando los favoritos guardados en SQLite). */
+    private void mostrarProductos(List<Producto> lista) {
+        if (!isAdded() || binding == null) return;
+        mostrarCargando(false);
+
+        productos.clear();
+        if (lista != null) {
+            for (Producto p : lista) {
+                if (p == null) continue; // por si el servidor manda algún elemento vacío
+                p.setFavorito(esFavoritoSeguro(p.getId()));
+                productos.add(p);
+            }
+        }
+
+        adapter.setProductos(productos);
+        if (productos.isEmpty()) {
+            mostrarError(getString(R.string.catalogo_vacio));
+        } else {
+            binding.tvEstado.setVisibility(View.GONE);
+        }
+    }
+
+    /** Muestra un mensaje en el centro de la pantalla (error o lista vacía). */
+    private void mostrarError(String mensaje) {
+        if (binding == null) return;
+        mostrarCargando(false);
+        binding.tvEstado.setText(mensaje);
+        binding.tvEstado.setVisibility(View.VISIBLE);
+    }
+
+    private void mostrarCargando(boolean cargando) {
+        if (binding == null) return;
+        binding.progressBar.setVisibility(cargando ? View.VISIBLE : View.GONE);
+        if (cargando) binding.tvEstado.setVisibility(View.GONE);
+    }
+
+    private boolean esFavoritoSeguro(int productoId) {
+        try {
+            return favoritosDao.esFavorito(productoId);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // ---------- Eventos del adapter ----------
+
+    @Override
+    public void onAnadirCarrito(Producto producto, int cantidad) {
+        try {
+            carritoDao.anadirProducto(producto, cantidad);
+            adapter.reiniciarCantidad(producto.getId());
+            adapter.notifyDataSetChanged();
+            mostrarMensaje(getString(R.string.producto_anadido, cantidad, producto.getNombre()));
+            ((MainActivity) requireActivity()).actualizarBadgeCarrito(carritoDao.contarUnidades());
+        } catch (Exception e) {
+            mostrarMensaje(getString(R.string.error_base_datos));
+        }
+    }
+
+    @Override
+    public void onFavoritoPulsado(Producto producto, int posicion) {
+        try {
+            if (producto.isFavorito()) {
+                favoritosDao.eliminar(producto.getId());
+                producto.setFavorito(false);
+                mostrarMensaje(getString(R.string.favorito_eliminado, producto.getNombre()));
+            } else {
+                favoritosDao.anadir(producto);
+                producto.setFavorito(true);
+                mostrarMensaje(getString(R.string.favorito_anadido, producto.getNombre()));
+            }
+            adapter.notifyItemChanged(posicion); // repinta el corazón
+        } catch (Exception e) {
+            mostrarMensaje(getString(R.string.error_base_datos));
+        }
+    }
+
+    /** Snackbar encima de la barra de navegación inferior. */
+    private void mostrarMensaje(String texto) {
+        if (binding == null) return;
+        Snackbar snackbar = Snackbar.make(binding.getRoot(), texto, Snackbar.LENGTH_SHORT);
+        View barraInferior = requireActivity().findViewById(R.id.bottom_nav);
+        if (barraInferior != null) snackbar.setAnchorView(barraInferior);
+        snackbar.show();
+    }
+
+    @Override
     public void onDestroyView() {
         super.onDestroyView();
-        // Liberamos la referencia a las vistas para evitar fugas de memoria
         binding = null;
     }
 }
