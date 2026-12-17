@@ -29,4 +29,20 @@
     <string name="cd_menos">Quitar una unidad</string>
     <string name="cd_mas">Añadir una unidad</string>
     <string name="cd_eliminar">Eliminar del carrito</string>
+    <!-- Carrito -->
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="precio_unidad">%1$s / ud.</string>
+    <string name="subtotal">Subtotal: %1$s</string>
+    <string name="base_imponible">Base imponible</string>
+    <string name="iva">IVA (10 %)</string>
+    <string name="total">Total</string>
+    <string name="btn_confirmar_pedido">Confirmar pedido</string>
+    <string name="producto_eliminado">%1$s eliminado del carrito</string>
+    <string name="deshacer">Deshacer</string>
+    <string name="dialogo_eliminar_titulo">Quitar producto</string>
+    <string name="dialogo_eliminar_mensaje">¿Quieres quitar %1$s del carrito?</string>
+    <string name="si_quitar">Quitar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="pedido_pendiente">Pedido de %1$s preparado. Falta conectarlo con el servidor.</string>
+    <string name="pedido_creado">Pedido nº %1$d realizado correctamente</string>
 </resources>
