@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 
 import com.freshmarket.app.MainActivity;
@@ -16,14 +17,19 @@ import com.freshmarket.app.database.FavoritosDao;
 import com.freshmarket.app.databinding.FragmentCatalogoBinding;
 import com.freshmarket.app.model.Producto;
 import com.freshmarket.app.ui.adapters.ProductosAdapter;
+import com.google.android.material.chip.Chip;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.TreeSet;
 
 /**
  * Pantalla del catálogo: muestra los productos y permite añadirlos al carrito
- * y marcarlos como favoritos.
+ * y marcarlos como favoritos. Tiene un buscador por nombre y un filtro por categorías
+ * que se aplican en local sobre la lista ya cargada.
  */
 public class CatalogoFragment extends Fragment implements ProductosAdapter.OnProductoListener {
 
@@ -34,6 +40,10 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
 
     // Todos los productos cargados (del servidor o de prueba)
     private final List<Producto> productos = new ArrayList<>();
+
+    // Filtros actuales: texto del buscador y categoría elegida (null = "Todas")
+    private String textoBusqueda = "";
+    private String categoriaSeleccionada = null;
 
     @Nullable
     @Override
@@ -52,6 +62,7 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
         adapter = new ProductosAdapter(this);
         binding.rvProductos.setAdapter(adapter);
 
+        configurarBuscador();
         cargarProductos();
     }
 
@@ -95,12 +106,106 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
             }
         }
 
-        adapter.setProductos(productos);
         if (productos.isEmpty()) {
+            adapter.setProductos(productos);
             mostrarError(getString(R.string.catalogo_vacio));
+            return;
+        }
+        crearChipsCategorias();
+        aplicarFiltros();
+    }
+
+    // ---------- Buscador y filtro por categorías ----------
+
+    private void configurarBuscador() {
+        binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                binding.searchView.clearFocus(); // oculta el teclado
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                textoBusqueda = newText != null ? newText : "";
+                aplicarFiltros(); // filtra en tiempo real mientras se escribe
+                return true;
+            }
+        });
+    }
+
+    /** Crea un chip "Todas" y uno por cada categoría que aparece en la lista. */
+    private void crearChipsCategorias() {
+        // TreeSet: categorías sin repetir y ordenadas alfabéticamente
+        TreeSet<String> categorias = new TreeSet<>();
+        for (Producto p : productos) {
+            if (p.getCategoria() != null && !p.getCategoria().trim().isEmpty()) {
+                categorias.add(p.getCategoria().trim());
+            }
+        }
+
+        binding.chipGroupCategorias.removeAllViews();
+        anadirChip(getString(R.string.categoria_todas), null);
+        for (String categoria : categorias) {
+            anadirChip(categoria, categoria);
+        }
+
+        // Si la categoría elegida ya no existe, volvemos a "Todas"
+        if (categoriaSeleccionada != null && !categorias.contains(categoriaSeleccionada)) {
+            categoriaSeleccionada = null;
+        }
+    }
+
+    /** Añade un chip al ChipGroup. categoria = null significa "Todas". */
+    private void anadirChip(String texto, String categoria) {
+        Chip chip = (Chip) getLayoutInflater().inflate(R.layout.chip_categoria,
+                binding.chipGroupCategorias, false);
+        chip.setId(View.generateViewId());
+        chip.setText(texto);
+        binding.chipGroupCategorias.addView(chip);
+
+        boolean marcado = (categoria == null && categoriaSeleccionada == null)
+                || (categoria != null && categoria.equals(categoriaSeleccionada));
+        chip.setChecked(marcado);
+
+        chip.setOnCheckedChangeListener((boton, isChecked) -> {
+            if (isChecked) {
+                categoriaSeleccionada = categoria;
+                aplicarFiltros();
+            }
+        });
+    }
+
+    /** Muestra solo los productos que cumplen la búsqueda Y la categoría elegida. */
+    private void aplicarFiltros() {
+        if (binding == null) return;
+        String busqueda = normalizar(textoBusqueda);
+        List<Producto> filtrados = new ArrayList<>();
+        for (Producto p : productos) {
+            boolean cumpleTexto = busqueda.isEmpty() || normalizar(p.getNombre()).contains(busqueda);
+            boolean cumpleCategoria = categoriaSeleccionada == null
+                    || categoriaSeleccionada.equals(p.getCategoria() != null ? p.getCategoria().trim() : null);
+            if (cumpleTexto && cumpleCategoria) {
+                filtrados.add(p);
+            }
+        }
+        adapter.setProductos(filtrados);
+
+        if (productos.isEmpty()) return; // el mensaje de lista vacía ya se ha puesto
+        if (filtrados.isEmpty()) {
+            binding.tvEstado.setText(R.string.sin_resultados);
+            binding.tvEstado.setVisibility(View.VISIBLE);
         } else {
             binding.tvEstado.setVisibility(View.GONE);
         }
+    }
+
+    /** Pasa a minúsculas y quita tildes, para que "platano" encuentre "Plátanos". */
+    private static String normalizar(String texto) {
+        if (texto == null) return "";
+        String sinTildes = Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        return sinTildes.toLowerCase(Locale.ROOT).trim();
     }
 
     /** Muestra un mensaje en el centro de la pantalla (error o lista vacía). */

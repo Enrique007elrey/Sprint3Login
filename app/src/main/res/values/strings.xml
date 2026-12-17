@@ -45,4 +45,12 @@
     <string name="cancelar">Cancelar</string>
     <string name="pedido_pendiente">Pedido de %1$s preparado. Falta conectarlo con el servidor.</string>
     <string name="pedido_creado">Pedido nº %1$d realizado correctamente</string>
+    <!-- Buscador y filtros del catálogo -->
+    <string name="buscar_hint">Buscar productos…</string>
+    <string name="categoria_todas">Todas</string>
+    <string name="sin_resultados">No hay productos que coincidan con la búsqueda</string>
+
+    <!-- Favoritos -->
+    <string name="favoritos_vacio">Aún no tienes favoritos.\nPulsa el corazón de un producto en el catálogo.</string>
+    <string name="cd_quitar_favorito">Quitar de favoritos</string>
 </resources>
