@@ -17,6 +17,21 @@ public class Producto {
     // No viene del servidor: lo usamos en la app para pintar el corazón
     private transient boolean favorito;
 
+    // Constructor vacío (lo puede usar Gson al leer el JSON del servidor)
+    public Producto() { }
+
+    // Constructor completo: para crear productos en la app (datos de prueba, favoritos de SQLite)
+    public Producto(int id, String nombre, String descripcion, String categoria,
+                    double precio, int stock, String imagenUrl) {
+        this.id = id;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.categoria = categoria;
+        this.precio = precio;
+        this.stock = stock;
+        this.imagenUrl = imagenUrl;
+    }
+
     public int getId() { return id; }
     public String getNombre() { return nombre; }
     public String getDescripcion() { return descripcion; }

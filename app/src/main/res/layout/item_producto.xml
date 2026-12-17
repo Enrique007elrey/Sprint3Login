@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila del catálogo: una tarjeta por producto -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Material3.CardView.Elevated"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/margen_pantalla"
+    android:layout_marginVertical="@dimen/margen_pequeno">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/margen_medio">
+
+        <ImageView
+            android:id="@+id/iv_imagen"
+            android:layout_width="@dimen/imagen_producto"
+            android:layout_height="@dimen/imagen_producto"
+            android:contentDescription="@string/cd_imagen_producto"
+            android:scaleType="centerCrop"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_imagen" />
+
+        <TextView
+            android:id="@+id/tv_nombre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintEnd_toStartOf="@id/btn_favorito"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Manzanas Golden" />
+
+        <ImageButton
+            android:id="@+id/btn_favorito"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_favorito"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_favorito_off" />
+
+        <TextView
+            android:id="@+id/tv_categoria"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            app:layout_constraintEnd_toStartOf="@id/btn_favorito"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toBottomOf="@id/tv_nombre"
+            tools:text="Fruta" />
+
+        <TextView
+            android:id="@+id/tv_precio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:layout_marginTop="@dimen/margen_pequeno"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorPrimary"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toBottomOf="@id/tv_categoria"
+            tools:text="2,45 €" />
+
+        <TextView
+            android:id="@+id/tv_stock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toBottomOf="@id/tv_precio"
+            tools:text="Stock: 25 uds." />
+
+        <!-- Separa la parte de arriba (imagen y textos) de la fila de botones -->
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrera_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="iv_imagen,tv_stock" />
+
+        <!-- Selector de cantidad: -  1  + -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_menos"
+            style="@style/Widget.Material3.Button.IconButton.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margen_medio"
+            android:contentDescription="@string/cd_menos"
+            app:icon="@drawable/ic_remove"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/barrera_info" />
+
+        <TextView
+            android:id="@+id/tv_cantidad"
+            android:layout_width="@dimen/boton_cantidad"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos"
+            app:layout_constraintStart_toEndOf="@id/btn_menos"
+            app:layout_constraintTop_toTopOf="@id/btn_menos"
+            tools:text="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mas"
+            style="@style/Widget.Material3.Button.IconButton.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/cd_mas"
+            app:icon="@drawable/ic_add"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos"
+            app:layout_constraintStart_toEndOf="@id/tv_cantidad"
+            app:layout_constraintTop_toTopOf="@id/btn_menos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_anadir"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_anadir"
+            app:icon="@drawable/ic_carrito"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btn_menos" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

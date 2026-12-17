@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de la pantalla de favoritos -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Material3.CardView.Elevated"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/margen_pantalla"
+    android:layout_marginVertical="@dimen/margen_pequeno">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/margen_medio">
+
+        <ImageView
+            android:id="@+id/iv_imagen"
+            android:layout_width="@dimen/imagen_carrito"
+            android:layout_height="@dimen/imagen_carrito"
+            android:contentDescription="@string/cd_imagen_producto"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_imagen" />
+
+        <TextView
+            android:id="@+id/tv_nombre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintEnd_toStartOf="@id/btn_quitar_favorito"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Manzanas Golden" />
+
+        <ImageButton
+            android:id="@+id/btn_quitar_favorito"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_quitar_favorito"
+            android:src="@drawable/ic_favorito_on"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_categoria"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            app:layout_constraintEnd_toStartOf="@id/btn_quitar_favorito"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toBottomOf="@id/tv_nombre"
+            tools:text="Fruta" />
+
+        <TextView
+            android:id="@+id/tv_precio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margen_medio"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorPrimary"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/btn_anadir"
+            app:layout_constraintStart_toEndOf="@id/iv_imagen"
+            app:layout_constraintTop_toTopOf="@id/btn_anadir"
+            tools:text="2,45 €" />
+
+        <!-- Añade 1 unidad al carrito con un solo toque -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_anadir"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_anadir"
+            app:icon="@drawable/ic_carrito"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_categoria" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

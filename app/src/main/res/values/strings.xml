@@ -1,3 +1,58 @@
 <resources>
     <string name="app_name">FreshMarket</string>
+
+    <!-- Menú inferior -->
+    <string name="menu_catalogo">Catálogo</string>
+    <string name="menu_carrito">Carrito</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_favoritos">Favoritos</string>
+
+    <!-- Títulos de las pantallas -->
+    <string name="titulo_catalogo">Catálogo</string>
+    <string name="titulo_carrito">Mi carrito</string>
+    <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="titulo_favoritos">Mis favoritos</string>
+    <!-- Catálogo -->
+    <string name="stock_disponible">Stock: %1$d uds.</string>
+    <string name="sin_stock">Sin stock</string>
+    <string name="btn_anadir">Añadir</string>
+    <string name="producto_anadido">Añadido: %1$d ud. de %2$s</string>
+    <string name="favorito_anadido">%1$s añadido a favoritos</string>
+    <string name="favorito_eliminado">%1$s quitado de favoritos</string>
+    <string name="catalogo_vacio">No hay productos disponibles</string>
+    <!-- error_servidor: lo usará la llamada a la API de Pol en CatalogoFragment (ver TODO) -->
+    <string name="error_servidor">No se pudo conectar con el servidor</string>
+    <string name="error_base_datos">Error al guardar los datos en el móvil</string>
+
+    <!-- Descripciones de iconos (accesibilidad) -->
+    <string name="cd_imagen_producto">Imagen del producto</string>
+    <string name="cd_favorito">Marcar o desmarcar favorito</string>
+    <string name="cd_menos">Quitar una unidad</string>
+    <string name="cd_mas">Añadir una unidad</string>
+    <string name="cd_eliminar">Eliminar del carrito</string>
+    <!-- Carrito -->
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="precio_unidad">%1$s / ud.</string>
+    <string name="subtotal">Subtotal: %1$s</string>
+    <string name="base_imponible">Base imponible</string>
+    <string name="iva">IVA (10 %)</string>
+    <string name="total">Total</string>
+    <string name="btn_confirmar_pedido">Confirmar pedido</string>
+    <string name="producto_eliminado">%1$s eliminado del carrito</string>
+    <string name="deshacer">Deshacer</string>
+    <string name="dialogo_eliminar_titulo">Quitar producto</string>
+    <string name="dialogo_eliminar_mensaje">¿Quieres quitar %1$s del carrito?</string>
+    <string name="si_quitar">Quitar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="pedido_pendiente">Pedido de %1$s preparado. Falta conectarlo con el servidor.</string>
+    <!-- pedido_creado: lo usará el PedidoHelper de Pol en CarritoFragment (ver TODO) -->
+    <string name="pedido_creado">Pedido nº %1$d realizado correctamente</string>
+    <!-- Buscador y filtros del catálogo -->
+    <string name="buscar_hint">Buscar productos…</string>
+    <string name="categoria_todas">Todas</string>
+    <string name="sin_resultados">No hay productos que coincidan con la búsqueda</string>
+
+    <!-- Favoritos -->
+    <string name="favoritos_vacio">Aún no tienes favoritos.\nPulsa el corazón de un producto en el catálogo.</string>
+    <string name="cd_quitar_favorito">Quitar de favoritos</string>
 </resources>

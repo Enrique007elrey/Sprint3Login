@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Colores de FreshMarket (verde "fresco") -->
+    <color name="verde_primario">#FF2E7D32</color>
+    <color name="verde_claro">#FF81C784</color>
+    <color name="naranja_secundario">#FFF57C00</color>
+    <color name="favorito_rojo">#FFE53935</color>
 </resources>
