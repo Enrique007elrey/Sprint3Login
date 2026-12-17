@@ -20,7 +20,7 @@
     <string name="favorito_anadido">%1$s añadido a favoritos</string>
     <string name="favorito_eliminado">%1$s quitado de favoritos</string>
     <string name="catalogo_vacio">No hay productos disponibles</string>
-    <!-- error_servidor: lo usará la llamada a la API de Pol en CatalogoFragment (ver TODO) -->
+    <!-- error_servidor: cuando falla una llamada a la API PHP -->
     <string name="error_servidor">No se pudo conectar con el servidor</string>
     <string name="error_base_datos">Error al guardar los datos en el móvil</string>
 
