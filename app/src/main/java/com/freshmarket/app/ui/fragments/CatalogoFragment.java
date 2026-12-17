@@ -144,15 +144,15 @@ public class CatalogoFragment extends Fragment implements ProductosAdapter.OnPro
             }
         }
 
+        // Si la categoría elegida ya no existe, volvemos a "Todas"
+        if (categoriaSeleccionada != null && !categorias.contains(categoriaSeleccionada)) {
+            categoriaSeleccionada = null;
+        }
+
         binding.chipGroupCategorias.removeAllViews();
         anadirChip(getString(R.string.categoria_todas), null);
         for (String categoria : categorias) {
             anadirChip(categoria, categoria);
-        }
-
-        // Si la categoría elegida ya no existe, volvemos a "Todas"
-        if (categoriaSeleccionada != null && !categorias.contains(categoriaSeleccionada)) {
-            categoriaSeleccionada = null;
         }
     }
 
