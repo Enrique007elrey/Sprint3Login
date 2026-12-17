@@ -44,9 +44,17 @@
     <string name="dialogo_eliminar_mensaje">¿Quieres quitar %1$s del carrito?</string>
     <string name="si_quitar">Quitar</string>
     <string name="cancelar">Cancelar</string>
-    <string name="pedido_pendiente">Pedido de %1$s preparado. Falta conectarlo con el servidor.</string>
-    <!-- pedido_creado: lo usará el PedidoHelper de Pol en CarritoFragment (ver TODO) -->
-    <string name="pedido_creado">Pedido nº %1$d realizado correctamente</string>
+    <!-- Confirmar pedido (PedidoHelper) -->
+    <string name="dialogo_pedido_titulo">Datos de entrega</string>
+    <string name="dialogo_pedido_resumen">Total a pagar: %1$s</string>
+    <string name="hint_nombre">Nombre y apellidos</string>
+    <string name="hint_direccion">Dirección de entrega</string>
+    <string name="error_nombre_obligatorio">Escribe tu nombre</string>
+    <string name="btn_enviar_pedido">Enviar pedido</string>
+    <string name="pedido_creado_titulo">¡Pedido confirmado!</string>
+    <string name="pedido_creado_mensaje">Tu pedido nº %1$d por %2$s se ha registrado correctamente.</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="error_pedido">No se pudo enviar el pedido. Tu carrito se mantiene.</string>
     <!-- Buscador y filtros del catálogo -->
     <string name="buscar_hint">Buscar productos…</string>
     <string name="categoria_todas">Todas</string>
@@ -55,4 +63,16 @@
     <!-- Favoritos -->
     <string name="favoritos_vacio">Aún no tienes favoritos.\nPulsa el corazón de un producto en el catálogo.</string>
     <string name="cd_quitar_favorito">Quitar de favoritos</string>
+
+    <!-- Historial de pedidos -->
+    <string name="pedidos_vacio">Todavía no hay pedidos.\nCuando confirmes uno aparecerá aquí.</string>
+    <string name="error_historial">No se pudo cargar el historial. Comprueba que el servidor está encendido.</string>
+    <string name="btn_reintentar">Reintentar</string>
+    <string name="pedido_numero">Pedido nº %1$d</string>
+    <string name="pedido_articulos">%1$d artículos</string>
+    <string name="pedido_articulo_uno">1 artículo</string>
+    <string name="detalle_pedido_titulo">Detalle del pedido nº %1$d</string>
+    <string name="detalle_pedido_info">%1$s · %2$s</string>
+    <string name="detalle_linea_cantidad">%1$d × %2$s</string>
+    <string name="sin_direccion">Sin dirección</string>
 </resources>
