@@ -7,18 +7,82 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
+import com.freshmarket.app.databinding.ActivityMainBinding;
+import com.freshmarket.app.ui.fragments.CarritoFragment;
+import com.freshmarket.app.ui.fragments.CatalogoFragment;
+import com.freshmarket.app.ui.fragments.FavoritosFragment;
+import com.freshmarket.app.ui.fragments.PedidosFragment;
+import com.google.android.material.badge.BadgeDrawable;
+
+/**
+ * Actividad principal: contiene el contenedor de fragments y la barra de navegación inferior.
+ * Cada opción del menú sustituye (replace) el fragment que se ve en pantalla.
+ */
 public class MainActivity extends AppCompatActivity {
+
+    // ViewBinding: acceso a las vistas de activity_main.xml sin findViewById
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        // Dejamos sitio para las barras del sistema (barra de estado y de navegación)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+            // Los consumimos para que el BottomNavigationView no añada otro margen inferior
+            return WindowInsetsCompat.CONSUMED;
         });
+
+        // Al pulsar una opción del menú cargamos su fragment
+        binding.bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_catalogo) {
+                mostrarFragment(new CatalogoFragment());
+            } else if (id == R.id.nav_carrito) {
+                mostrarFragment(new CarritoFragment());
+            } else if (id == R.id.nav_pedidos) {
+                mostrarFragment(new PedidosFragment());
+            } else if (id == R.id.nav_favoritos) {
+                mostrarFragment(new FavoritosFragment());
+            }
+            return true;
+        });
+
+        // Si se vuelve a pulsar la pestaña actual no hacemos nada (evita recargar)
+        binding.bottomNav.setOnItemReselectedListener(item -> { });
+
+        // Pantalla inicial: solo la primera vez (al girar la pantalla Android ya restaura el fragment)
+        if (savedInstanceState == null) {
+            mostrarFragment(new CatalogoFragment());
+        }
+    }
+
+    /** Sustituye el fragment que hay en el contenedor por el que recibe. */
+    private void mostrarFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
+    }
+
+    /**
+     * Muestra el número de unidades del carrito en el icono del menú.
+     * Si la cantidad es 0 se oculta el badge.
+     */
+    public void actualizarBadgeCarrito(int cantidad) {
+        if (cantidad > 0) {
+            BadgeDrawable badge = binding.bottomNav.getOrCreateBadge(R.id.nav_carrito);
+            badge.setNumber(cantidad);
+            badge.setVisible(true);
+        } else {
+            binding.bottomNav.removeBadge(R.id.nav_carrito);
+        }
     }
 }

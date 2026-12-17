@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Márgenes comunes para que todas las pantallas sean coherentes -->
+    <dimen name="margen_pantalla">16dp</dimen>
+    <dimen name="margen_medio">8dp</dimen>
+    <dimen name="margen_pequeno">4dp</dimen>
+    <dimen name="imagen_producto">88dp</dimen>
+    <dimen name="imagen_carrito">64dp</dimen>
+    <dimen name="boton_cantidad">40dp</dimen>
+</resources>

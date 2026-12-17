@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">FreshMarket</string>
+
+    <!-- Menú inferior -->
+    <string name="menu_catalogo">Catálogo</string>
+    <string name="menu_carrito">Carrito</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_favoritos">Favoritos</string>
+
+    <!-- Títulos de las pantallas -->
+    <string name="titulo_catalogo">Catálogo</string>
+    <string name="titulo_carrito">Mi carrito</string>
+    <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="titulo_favoritos">Mis favoritos</string>
 </resources>

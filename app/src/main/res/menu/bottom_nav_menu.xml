@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú de la barra de navegación inferior (4 pantallas) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_catalogo"
+        android:icon="@drawable/ic_catalogo"
+        android:title="@string/menu_catalogo" />
+    <item
+        android:id="@+id/nav_carrito"
+        android:icon="@drawable/ic_carrito"
+        android:title="@string/menu_carrito" />
+    <item
+        android:id="@+id/nav_pedidos"
+        android:icon="@drawable/ic_pedidos"
+        android:title="@string/menu_pedidos" />
+    <item
+        android:id="@+id/nav_favoritos"
+        android:icon="@drawable/ic_favoritos"
+        android:title="@string/menu_favoritos" />
+</menu>
